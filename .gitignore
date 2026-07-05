@@ -46,3 +46,15 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+# Local integration files containing test credentials
+force-app/main/default/classes/AssignmentScheduledBatch.cls
+force-app/main/default/classes/DropBoxIntegrationTestClass.cls
+force-app/main/default/classes/GoogleDriveClass.cls
+force-app/main/default/classes/NewSlackIntegration.cls
+force-app/main/default/classes/SlackIntegration.cls
+# Local integration files containing test credentials
+force-app/main/default/classes/AssignmentScheduledBatch.cls
+force-app/main/default/classes/DropBoxIntegrationTestClass.cls
+force-app/main/default/classes/GoogleDriveClass.cls
+force-app/main/default/classes/NewSlackIntegration.cls
+force-app/main/default/classes/SlackIntegration.cls
