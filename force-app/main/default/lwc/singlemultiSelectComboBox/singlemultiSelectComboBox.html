@@ -1,0 +1,87 @@
+<template>
+    <div class="slds-grid" >
+        <div  class="slds-form-element slds-col slds-size_1-of-8">
+            <label class="slds-checkbox_toggle slds-grid">
+                <span class="slds-form-element__label slds-m-bottom_none">Enable MultiSelect</span>
+                <input onchange={changeSelection} type="checkbox" name="checkbox-toggle-16" value="checkbox-toggle-16" aria-describedby="checkbox-toggle-16" />
+                <span id="checkbox-toggle-16" class="slds-checkbox_faux_container" aria-live="assertive">
+                    <span class="slds-checkbox_faux"></span>
+                    <span class="slds-checkbox_on">Enabled</span>
+                    <span class="slds-checkbox_off">Disabled</span>
+                </span>
+            </label>
+        </div>
+
+        <div  class="slds-form-element">
+            <label class="slds-checkbox_toggle slds-grid slds-col slds-size_2-of-8">
+                <span class="slds-form-element__label slds-m-bottom_none">Enable Search</span>
+                <input onchange={changeSearchBoolean} type="checkbox" name="checkbox-toggle-17" value="checkbox-toggle-17" aria-describedby="checkbox-toggle-17" />
+                <span id="checkbox-toggle-17" class="slds-checkbox_faux_container" aria-live="assertive">
+                    <span class="slds-checkbox_faux"></span>
+                    <span class="slds-checkbox_on">Enabled</span>
+                    <span class="slds-checkbox_off">Disabled</span>
+                </span>
+            </label>
+        </div>
+    </div>
+    <br>
+     
+    <div class="slds-grid" > 
+        <div class="slds-col slds-size_1-of-8">    
+            <p style="margin-top: 25px;">Minimum Character Length</p>
+        </div> 
+
+        <div class="slds-col slds-size_1-of-8">    
+            <lightning-input style="width: 50px" type="number" value={minChar} onchange={minCharChange}></lightning-input>
+        </div> 
+    </div>
+    <br>
+
+    <!-- Header Label -->
+    <template if:true={label}>
+        <label class="slds-form-element__label">{label}</label>
+    </template>
+
+    <div class="slds-combobox_container">
+        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" aria-expanded="true" aria-haspopup="listbox" role="combobox">
+            <!-- Search Input -->
+            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                <lightning-input  disabled={disabled} class="inputBox" placeholder="Select an Option" onblur={blurEvent} onkeyup={filterOptions}  auto-complete="off" variant="label-hidden" id="combobox-id-1" ></lightning-input>
+                <lightning-icon class="slds-input__icon" icon-name="utility:down" size="x-small" alternative-text="search"></lightning-icon>
+            </div>
+            <!-- Dropdown List -->
+            <template if:true={showDropdown}>
+                <div id="listbox-id-1" class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"><!--style="{! 'max-height:' + (8 + (v.recordCount * 40)) + 'px' }""-->
+                    <ul class="slds-listbox slds-listbox_vertical recordListBox" role="presentation">
+                        <template if:false={message} >
+                            <template for:each={optionData} for:item="option">
+                                <template if:true={option.isVisible}>
+                                    <li key={option.value} data-id={option.value} onmousedown={selectItem} class="slds-listbox__item eachItem">
+                                        <template if:true={option.selected}>
+                                            <lightning-icon icon-name="utility:check" size="x-small" alternative-text="icon" ></lightning-icon>
+                                        </template>
+                                        <span class="slds-media slds-listbox__option_entity verticalAlign slds-truncate">{option.label}</span>
+                                    </li>
+                                </template>
+                            </template>
+                        </template>
+                        <template if:true={message} >
+                            <li class="slds-listbox__item">
+                                <span class="slds-media slds-listbox__option_entity verticalAlign slds-truncate">{message}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- Multi Select Pills -->
+    <div class={pillcss}>
+        <template for:each={optionData} for:item="option">
+            <template if:true={option.selected}>
+                <lightning-pill key={option.value} class="slds-m-around_xx-small" name={option.value} label={option.label} onremove={removePill}></lightning-pill>
+            </template>
+        </template>
+    </div>
+</template>

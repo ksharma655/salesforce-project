@@ -1,0 +1,55 @@
+<template>
+    <div>
+        <lightning-layout horizontal-align="center">
+            <lightning-layout-item padding="around-small" size ="3">
+                <lightning-combobox
+                    name="type"
+                    label="Type"
+                    value={selectedType}
+                    placeholder="Select Type"
+                    options={options}
+                    onchange={handleChange} >
+                </lightning-combobox>
+            </lightning-layout-item>    
+            <lightning-layout-item padding="around-small" size ="7">
+                <lightning-input
+                name="search"
+                label="Enter Search Item"
+                placeholder="Search for movies/web-series"
+                type="search"
+                is-loading={loading}
+                onchange={handleChange}
+            ></lightning-input> 
+            </lightning-layout-item>  
+            <lightning-layout-item padding="around-small" size ="2">
+                <lightning-input 
+                    type="number" 
+                    name="pageno" 
+                    label="Page" 
+                    value = {selectedPageNumber}
+                    onchange={handleChange}
+                    field-level-help="Range 1-100"
+                    min = "1"
+                    max = "100"
+                    step = "1"
+                    message-when-range-overflow="Maxmimum value is 100"
+                    message-when-range-underflow="Minimum value is 1">
+                </lightning-input>  
+            </lightning-layout-item>  
+        </lightning-layout>
+    </div>
+    <template lwc:if={movieSearchResult}>
+        <div class = "slds-var-m-top_large slds-scrollable_y slds-box">
+            <lightning-layout horizontal-align="centre" multiple-rows="true">
+                <template for:each={searchResult} for:item = "searchItem">
+                    <lightning-layout-item 
+                        size="3" 
+                        padding="around_small" 
+                        key={searchItem.imdbID}>
+                        <c-movie-tile-component movie={searchItem}></c-movie-tile-component>
+                    </lightning-layout-item >
+                </template>
+            </lightning-layout>    
+        </div>
+    </template>
+</template>

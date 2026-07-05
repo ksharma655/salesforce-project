@@ -1,0 +1,8 @@
+<!-- myComponent.html -->
+<template>
+    <div if:true={showModal} class="backdrop" onclick={closeModal}></div>
+    <div if:true={showModal} class="modal">
+        <!-- Modal content goes here -->
+    </div>
+    <button onclick={openModal}>Open Modal</button>
+</template>

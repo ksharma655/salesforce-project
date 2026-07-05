@@ -1,0 +1,50 @@
+<template>
+    <div class="slds-tabs_card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-opportunity">
+                                 <lightning-icon icon-name="standard:recipe" alternative-text="recipe" title="recipe"></lightning-icon>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                    <h1>
+                                        <span>LWC Combobox</span>
+                                    </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <br/>
+    
+     <lightning-card  variant="Narrow"  title="Pick List" if:true={options}>
+
+        <div class="slds-form-element">
+            <label class="slds-checkbox_toggle slds-grid">
+              <span class="slds-form-element__label slds-m-bottom_none">Please select</span>
+              <input type="checkbox" name="checkbox-toggle-16" value="checkbox-toggle-16" aria-describedby="checkbox-toggle-16" checked="" onclick={handleTogleShow}/>
+              <span id="checkbox-toggle-16" class="slds-checkbox_faux_container" aria-live="assertive">
+                <span class="slds-checkbox_faux"></span>
+                <span class="slds-checkbox_on" >Enabled single select</span>
+                <span class="slds-checkbox_off" >Switch multi select</span>
+              </span>
+            </label>
+          </div>
+          {togleShow}
+          <template lwc:if={togleShow}>
+        <div class="slds-var-p-horizontal_small"> 
+            <c-multi-select-picklist onselectoption={handleSelectOption} options={options} selected-value={selectedValue} label="Single Select Pick List"></c-multi-select-picklist>
+        </div>
+    </template>
+        <template lwc:else>
+        <div class="slds-var-p-horizontal_small"> 
+            <c-multi-select-picklist multi-select="true" onselectoption={handleSelectOptionList} options={options} selected-values={selectedValueList} label="multiSelect Pick List"></c-multi-select-picklist>
+        </div>
+    </template>
+   </lightning-card>
+</template>

@@ -1,0 +1,80 @@
+<template>
+    <div class="main slds-box slds-theme_default">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="spinner" size="large"></lightning-spinner>
+        </template>
+        <template if:true={showObjects}>
+            <div style="width: 30%" class="slds-theme_shade slds-card object-picklist">
+                <lightning-combobox
+                    name="objectList"
+                    label="Select Object"
+                    value={selectedObject}
+                    options={objectList}
+                    onchange={handleObjectChange}
+                    ></lightning-combobox>
+            </div>
+        </template>
+        <template if:true={showFields}>
+            <div class="slds-theme_shade slds-card field-select">
+                <lightning-dual-listbox
+                name="Field List"
+                label="Select Fields"
+                source-label="Available Fields"
+                selected-label="Selected Fields"
+                options={fieldList}
+                value={selectedFields}
+                onchange={handleFieldSelection}
+                ></lightning-dual-listbox>
+            
+                <div class="slds-m-top_xx-small">
+                    <lightning-button onclick={handleProcessRecords} name="processButton" label="Process Records" disabled={isProcessingDisabled} variant="brand"></lightning-button>
+                </div>
+            </div>
+        </template>
+        <template if:true={showRecords}>
+            <div class="slds-box slds-theme_shade slds-theme_alert-texture my-data-table">
+                <lightning-datatable
+                    key-field="Id"
+                    show-row-number-column
+                    columns={columns}
+                    data={currentPageRecords}
+                    sorted-direction={sortDirection}
+                    sorted-by={sortBy}
+                    onsort={handleSort}
+                    selected-rows={selectedRecords}
+                    onrowselection={handleRecordSelection}
+                    ></lightning-datatable>
+                
+                <div class="record-list-footer">
+                    <div class="page-size-container">
+                        <lightning-combobox
+                            label="Page Size"
+                            options={recordSizeOptions}
+                            value={recordSize}
+                            onchange={handleRecordSizeChange}
+                            ></lightning-combobox>
+                    </div>
+                    <div>
+                        <lightning-button-group>
+                            <lightning-button name="first" label="First" onclick={handleNavigation} disabled={isPreviousDisabled}></lightning-button>
+                            <lightning-button name="previous" label="Previous" onclick={handleNavigation} disabled={isPreviousDisabled}></lightning-button>
+                            <lightning-button name="next" label="Next" onclick={handleNavigation} disabled={isNextDisabled}></lightning-button>
+                            <lightning-button name="last" label="Last" onclick={handleNavigation} disabled={isNextDisabled}></lightning-button>
+                        </lightning-button-group>
+                    </div>
+                    <div class="page-container">
+                        <div>
+                            <lightning-input
+                                name="currentPageNumber"
+                                value={currentPageNumber}
+                                onchange={handlePageNumberChange}
+                                ></lightning-input>
+                        </div>
+                        <div>/</div>
+                        <div>{totalPages}</div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

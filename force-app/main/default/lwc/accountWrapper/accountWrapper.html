@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title = "Account and Contact ">
+        <lightning-datatable
+            key-field = "acc.Id"
+            data = {accountList}
+            columns = {columns}
+            onrowselection = {handleRowSelection}>
+        </lightning-datatable>
+    </lightning-card>
+</template>

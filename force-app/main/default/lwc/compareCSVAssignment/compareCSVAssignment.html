@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Upload CSV">    
+    <div>
+        <lightning-button label="Upload CSV File" onselect={handleUpload}></lightning-button>
+        <input type="file" accept=".csv" onchange={handleFile}></input>
+    </div>
+    <div>
+        <lightning-combobox 
+            label="Select First Value"
+            options={headerOptions1}
+            value={selectedHeader1}
+            onchange={handleHeaderSelection1}
+        ></lightning-combobox>
+    </div>
+    <div>
+        <lightning-combobox
+            label="Select Second Value"
+            options={headerOptions2}
+            value={selectedHeader2}
+            onchange={handleHeaderSelection2}
+        ></lightning-combobox>
+    </div>
+    <div>
+        <lightning-radio-group name="matchType" options={matchOptions} value={selectedMatchType} onchange={handleMatchTypeChange}>
+        </lightning-radio-group>
+
+        <lightning-button label="Compare" onclick={handleCompare}></lightning-button>
+
+        <template if:true={showResults}>
+            <lightning-datatable key-field="id" data={matchedData} columns={columns} hide-checkbox-column></lightning-datatable>
+            <lightning-button label="Download Table" onclick={handleDownloadTable}></lightning-button>
+        </template>
+    </div>
+    </lightning-card>
+</template>

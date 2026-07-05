@@ -1,0 +1,39 @@
+/*.Image{
+    height:85px;   
+}
+.custom-box{
+    margin-top: -3rem;
+}*/
+
+.c-container {
+    margin: 20px;
+}
+
+.custom-box {
+    margin-top: -3rem;
+}
+
+.image {
+    width: 5rem;
+    height: auto;
+}
+
+.ButtonMenu {
+    float:right;
+    margin-right:50px;
+}
+/*.dashboard{
+    margin-top: 3rem;
+}
+.project{
+    margin-top: 3rem;
+}
+.search{
+    margin-top: 3rem;
+}
+.menu{
+    margin-top: 3rem;
+}*/
+.border{
+    border-block-color: white;
+}

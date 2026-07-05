@@ -1,0 +1,37 @@
+<template>  
+    <div class="slds-grid slds-wrap">
+      <template for:each={fileList} for:item="file">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_3-of-12 slds-var-m-left_x-small slds-var-m-bottom_x-small" key={file.product.Id}>
+          <div class="slds-card" >
+            <div class="slds-card__header slds-grid">
+              <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                  <h2 class="slds-card__header-title">
+                    <a href="#" class="slds-card__header-link slds-truncate" title="Cars">
+                      <p>{file.product.Name}</p>
+                    </a>
+                  </h2>
+                </div>
+                
+              </header>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+              <div>
+                <lightning-carousel>
+                  <template for:each={file.filesPreviewURLs} for:item="url">
+                    <lightning-carousel-image key={url.imageId} src = {url.link} description = {file.product.Description} class = "imagedisplay" data-product-id={file.product.Id} onclick={handleImageClick}>
+                    
+                    </lightning-carousel-image>
+                  </template>
+                </lightning-carousel>
+              </div>
+            </div>
+            <footer class="slds-card__footer">
+              <lightning-icon icon-name="utility:like" alternative-text="Like!" title="Like"></lightning-icon>
+              <lightning-icon icon-name="utility:share" alternative-text="Share!" title="Share"></lightning-icon>
+            </footer>
+          </div>
+        </div>   
+      </template>
+    </div>  
+  </template>

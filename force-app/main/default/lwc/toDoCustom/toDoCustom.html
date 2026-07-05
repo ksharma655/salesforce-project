@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title = "ToDo List">
+        <!--lightning-button-icon slot = "actions" icon-name = "utility:sync" alternative-text = "Sync" title = "Sync">
+        </lightning-button-icon-->
+        <lightning-layout>
+            <lightning-layout-item size="12" padding = "around-small">
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading..." variant="brand"></lightning-spinner>
+                </template>
+                <ul class ="slds-has-dividers_around-space">
+                    <template for:each={todoTasks} for:item="todoTask">
+                        <li class="slds-item" key={todoTask.id}>
+                            <lightning-layout
+                                vertical-align="center"
+                                horizontaal-align="spread">
+                                <lightning-layout-item padding="horizontal-small">  
+                                    {todoTask.name}
+                                </lightning-layout-item>
+                                <lightning-layout-item padding="horizontal-small">
+                                    <lightning-button-icon
+                                        icon-name= "utility:delete"
+                                        alternative-text="Delete"
+                                        name = {todoTask.id}
+                                        onclick={deleteTasks}
+                                        title = "Delete">
+                                    </lightning-button-icon>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </li>
+                    </template>
+                </ul>
+            </lightning-layout-item>
+        </lightning-layout>
+        <p slot = "footer">
+            <lightning-input type = "text" placeholder="Enter Task here" value = {task} variant="label-hidden" label = "New Task" onchange={updateTask}  required>
+
+            </lightning-input>
+            <lightning-button variant = "Brand" onclick={addTask} label = "Add" >
+
+            </lightning-button>
+        </p>
+    </lightning-card>
+</template>

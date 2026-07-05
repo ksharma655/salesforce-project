@@ -1,0 +1,62 @@
+<template>
+    <!-- loader -->
+    <div if:true={showSpinner}>
+        <lightning-spinner
+            alternative-text="Loading..." variant="brand" class="slds-is-fixed">
+        </lightning-spinner>
+    </div>
+    <lightning-card>
+        <div class="slds-var-p-around_small">
+            <lightning-layout multiple-rows>
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="6" large-device-size="4">
+                    <lightning-input name="firstName" class="fieldvalidate" type="text"
+                                     label="First Name" required onchange={handleChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="6" large-device-size="4">
+                    <lightning-input name="lastName" class="fieldvalidate" type="text"
+                                     label="Last Name" required onchange={handleChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+ 
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="9" large-device-size="4">
+                    <lightning-input name="ssn" class="fieldvalidate" type="tel"
+                                     label="SSN#" required onchange={handleChange} maxlength="16" minlength="12">
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="3" large-device-size="6">
+                    <lightning-input type="text" label="Phone"
+                                      name="phone"
+                                      onchange={handleChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+ 
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="6" large-device-size="6">
+                    <lightning-input name="email"  
+                                     label="Email" required onchange={handleChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <!-- <lightning-layout-item padding="around-small" size="12" medium-device-size="6" large-device-size="12">
+                    <lightning-input name="cvv"  
+                                     label="Loan Out-Corp Name(Optional)" onchange={handleChange}>
+                    </lightning-input>
+                </lightning-layout-item> -->
+            </lightning-layout>
+            
+                <template for:each={checkBoxLabels} for:item="check">
+                    <lightning-layout key={check}>
+                        <lightning-layout-item padding="around-small" size="12" medium-device-size="6" large-device-size="4">
+                            <lightning-input class="slds-var-p-left_small" onchange={getCheckedLabels} value={selectedValue} type="checkbox" label={check} data-id="checkbox"></lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </template>
+                <div>
+                    <lightning-button variant="brand" label = "Process Record"  onclick ={handleUserChange}></lightning-button>
+                </div>
+        </div>
+    </lightning-card>
+    <!---inputs form -->
+</template>

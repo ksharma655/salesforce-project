@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>City__c</fullName>
+    <label>City</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Jaipur</fullName>
+                <default>false</default>
+                <label>Jaipur</label>
+            </value>
+            <value>
+                <fullName>Ajmer</fullName>
+                <default>false</default>
+                <label>Ajmer</label>
+            </value>
+            <value>
+                <fullName>Jodhpur</fullName>
+                <default>false</default>
+                <label>Jodhpur</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

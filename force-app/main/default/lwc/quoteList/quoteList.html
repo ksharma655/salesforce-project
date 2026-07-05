@@ -1,0 +1,181 @@
+<template>
+    <lightning-card>
+    <div class="slds-p-around_medium ">
+        <!-- Create New Quote Button -->
+        <div class = "slds-clearfix">
+            <lightning-button class="slds-float_right"
+                label="Create New Quote"
+                variant="Neutral"
+                onclick={handleCreateNewQuoteClick}>
+            </lightning-button>
+        </div>
+        <!-- Table Section Quote -->
+        <div class = "slds-border_bottom slds-p-bottom_medium">
+            <lightning-card>
+                <!-- Title Slot -->
+                <h2 class="slds-card__header-title">
+                    <span>Quote</span>   
+                </h2>
+                <lightning-datatable
+                    key-field="id"
+                    data={quotes}
+                    columns={quotecolumns}
+                    hide-checkbox-column
+                    class="slds-table_bordered">
+                </lightning-datatable>
+            </lightning-card>
+        </div>
+
+        <!-- Modal for Create New Quote -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal Header -->
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Create New Quote</h2>
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close"
+                            onclick={handleCloseModal}>
+                            <lightning-icon
+                                icon-name="utility:close"
+                                alternative-text="close"
+                                variant="inverse">
+                            </lightning-icon>
+                        </button>
+                    </header>
+
+                    <!-- Modal Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <!-- Section 1: System Information -->
+                        <div class="slds-text-heading_small slds-m-bottom_small">System Information</div>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox
+                                    label="Module Type"
+                                    placeholder="Select Module"
+                                    options={monitoringOptions}
+                                    value={monitoring}
+                                    onchange={handleInputChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox
+                                    label="Monitoring"
+                                    placeholder="Select Monitoring"
+                                    options={monitoringOptions}
+                                    value={monitoring}
+                                    onchange={handleInputChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="Shading Measurement Date"
+                                    type="date"
+                                    value={shadingMeasurementDate}
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox
+                                    label="Mounting"
+                                    placeholder="Select Monitoring"
+                                    options={monitoringOptions}
+                                    value={monitoring}
+                                    onchange={handleInputChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox
+                                    label="Storage"
+                                    placeholder="Select Mounting"
+                                    options={mountingOptions}
+                                    value={mounting}
+                                    onchange={handleInputChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="Storage Quantity"
+                                    type="text"
+                                    value={shadingMeasurementDate}
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="EV Charger"
+                                    type="text"
+                                    value={shadingMeasurementDate}
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="EV Outlet"
+                                    type="text"
+                                    value={shadingMeasurementDate}
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={handleCloseModal}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Save"
+                            variant="brand"
+                            onclick={handleSave}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <div class="slds-border_bottom slds-p-bottom_medium">
+            <lightning-card>
+                <!-- Title Slot -->
+                <h2 class="slds-card__header-title">
+                    <span>Agreements</span>
+                    <lightning-icon 
+                        icon-name="utility:info" 
+                        alternative-text="Information" 
+                        size="small" 
+                        class="slds-m-left_x-small">
+                    </lightning-icon>
+                </h2>
+    
+                <!-- Datatable Section -->
+                <lightning-datatable
+                    key-field="id"
+                    data={agreements}
+                    columns={agreementcolumns}
+                    hide-checkbox-column
+                    class="slds-table_bordered">
+                </lightning-datatable>
+            </lightning-card>
+        </div>
+        <div class = "slds-border_bottom slds-p-bottom_medium">
+            <lightning-card>
+                <!-- Title Slot -->
+                <h2 class="slds-card__header-title">
+                    <span>Residential Project</span>   
+                </h2>
+                <lightning-datatable
+                    key-field="id"
+                    data={residential}
+                    columns={residentialcolumns}
+                    hide-checkbox-column
+                    class="slds-table_bordered">
+                </lightning-datatable>
+            </lightning-card>
+        </div>
+    </div>
+</lightning-card>
+</template>

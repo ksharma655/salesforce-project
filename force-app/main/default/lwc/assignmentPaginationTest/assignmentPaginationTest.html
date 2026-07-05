@@ -1,0 +1,19 @@
+<template>
+    <div style="height: 300px;">
+        <lightning-datatable
+                key-field="id"
+                data={records}
+                columns={columns}>
+        </lightning-datatable>
+    </div>
+
+        <lightning-button variant="success" label="Firsrt" title="Successful action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button variant="success" label="Previous" title="Successful action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button variant="success" label="Next" title="Successful action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button variant="success" label="Last" title="Successful action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+
+
+    <div> 
+        <span>Total Records : {totalRecords} </span>
+    </div>
+</template>

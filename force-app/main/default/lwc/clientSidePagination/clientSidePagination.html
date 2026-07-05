@@ -1,0 +1,26 @@
+<template>
+    <lightning-combobox name = "Object" 
+                        value ={selectedObject} 
+                        placeholder = "Select Object" 
+                        options ={objectList} 
+                        onchange ={handleObjectChange} ></lightning-combobox>
+    <lightning-dual-listbox name = "Fields" 
+                            label = "Select Fields" 
+                            class = "slds-var-m-top_medium" 
+                            source-label="Available Fields" 
+                            selected-label="Selected Fields" 
+                            field-level-help = "Select Fields" 
+                            options ={fieldList} 
+                            value ={selectedFields} 
+                            onchange ={handleFieldSelection}></lightning-dual-listbox>
+    <div>
+        <lightning-button variant="brand" label = "Process Record" disabled ={isProcessingDisabled} onclick ={handlefetchRecords}></lightning-button>
+    </div>
+    <div>
+        <lightning-datatable
+        key-field="id"
+        hide-checkbox-column=true
+        data ={fetchRecords}
+        columns ={columns}></lightning-datatable>
+    </div> 
+</template>

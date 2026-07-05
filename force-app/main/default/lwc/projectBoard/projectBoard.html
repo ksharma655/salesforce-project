@@ -1,0 +1,175 @@
+<!--template>
+    <lightning-layout horizontal-align="space-between">
+        <lightning-layout-item size="12">
+            <lightning-layout horizontal-align="center">
+                <lightning-layout-item size="4">
+                    <img src={BMlogo} alt="Company Logo" class="Image"/>
+                </lightning-layout-item>
+            </lightning-layout>
+        </lightning-layout-item>
+        
+        <lightning-layout-item size="4">
+            <lightning-layout horizontal-align="center" class="TabsAndMenu">
+                <lightning-layout-item size="auto">
+                    <lightning-tabset>
+                        <lightning-tab label="Dashboard" value="dashboard"></lightning-tab>
+                        <lightning-tab label="Project" value="project"></lightning-tab>
+                        <lightning-tab label="Search" value="search"></lightning-tab>
+                    </lightning-tabset>
+                </lightning-layout-item>
+                
+                <lightning-layout-item size="auto">
+                    <lightning-button-menu alternative-text="Show menu" class="ButtonMenu">
+                        <lightning-menu-item value="MenuItemOne" label="Setting"></lightning-menu-item>
+                        <lightning-menu-item value="MenuItemTwo" label="Logout"></lightning-menu-item>
+                    </lightning-button-menu>
+                </lightning-layout-item>
+            </lightning-layout>
+        </lightning-layout-item>
+    </lightning-layout>
+</template-->
+<!--template>
+<div class="c-container">
+    <lightning-layout horizontal-align="space" size = "12">
+        <lightning-layout-item size = "1">
+            <div class="custom-box">
+                <img src={BMlogo} alt="Company Logo" class="Image"/>
+            </div>
+        </lightning-layout-item>
+        <lightning-layout-item size = "1">
+            <div >
+                <lightning-tabset >
+                    <lightning-tab class="custom-box" label="Dashboard" value="dashboard" ></lightning-tab>
+                </lightning-tabset>
+            </div>
+        </lightning-layout-item>
+        <lightning-layout-item size = "1">
+            <div>
+                <lightning-tabset>
+                    <lightning-tab class="custom-box" label="Project" value="project"></lightning-tab>
+                </lightning-tabset>
+            </div>
+        </lightning-layout-item>
+        <lightning-layout-item size = "1">
+            <div>
+                <lightning-tabset>
+                    <lightning-tab class="custom-box" label="Search" value="search"></lightning-tab>
+                </lightning-tabset>
+            </div>
+        </lightning-layout-item>
+        <lightning-layout-item size = "8">
+            <div>
+                <lightning-button-menu alternative-text="Show menu" class="ButtonMenu">
+                    <lightning-menu-item value="MenuItemOne" label="Setting"></lightning-menu-item>
+                    <lightning-menu-item value="MenuItemTwo" label="Logout"></lightning-menu-item>
+                </lightning-button-menu>
+            </div>
+        </lightning-layout-item>
+        
+    </lightning-layout>
+</div>
+</template-->
+
+
+<!--template>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col">
+            <img src={BMlogo} alt="Company Logo" class="image"/>
+        </div>
+        <div class="slds-col">
+            <div class="slds-tabs_default">
+                <ul class="slds-tabs_default__nav border" role="tablist">
+                  <li class="slds-tabs_default__item" title="Item One" role="presentation">
+                    <a class="slds-tabs_default__link dashboard"  role="tab" tabindex="0" aria-selected="true" aria-controls="tab-default-1" id="tab-default-1__item">Dashboard</a>
+                  </li>
+                  <li class="slds-tabs_default__item slds-is-active" title="Item Two" role="presentation">
+                    <a class="slds-tabs_default__link project" href="#" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-default-2" id="tab-default-2__item">Project</a>
+                  </li>
+                  <li class="slds-tabs_default__item" title="Item Three" role="presentation">
+                    <a class="slds-tabs_default__link search" href="#" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-default-3" id="tab-default-3__item">Search</a>
+                  </li>
+                </ul>
+              </div>
+        </div>
+        <div class="slds-col menu">
+            <lightning-button-menu alternative-text="Show menu" class="ButtonMenu">
+                <lightning-menu-item value="MenuItemOne" label="Setting"></lightning-menu-item>
+                <lightning-menu-item value="MenuItemTwo" label="Logout"></lightning-menu-item>
+            </lightning-button-menu>
+        </div>
+    </div>
+</template-->
+
+<template>
+    <div class="slds-grid slds-wrap">
+      <div class="slds-col">
+        <img src={BMlogo} alt="Company Logo" class="image" />
+      </div>
+      <div class="slds-col">
+        <div class="slds-tabs_default">
+          <ul class="slds-tabs_default__nav border" role="tablist">
+            <li class="slds-tabs_default__item" title="Item One" role="presentation">
+              <a class="slds-tabs_default__link dashboard" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-default-1" id="tab-default-1__item" onclick={handleTabClick} data-tab="dashboard">
+                Dashboard
+              </a>
+            </li>
+            <li
+              class="slds-tabs_default__item" title="Item Two" role="presentation">
+              <a class="slds-tabs_default__link project" href="#" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-default-2" id="tab-default-2__item" onclick={handleTabClick} data-tab="project">
+                Project
+              </a>
+            </li>
+            <li class="slds-tabs_default__item" title="Item Three" role="presentation">
+              <a class="slds-tabs_default__link search" href="#" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-default-3" id="tab-default-3__item" onclick={handleTabClick} data-tab="search">
+                Search
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="slds-col menu">
+        <lightning-button-menu alternative-text="Show menu" class="ButtonMenu">
+          <lightning-menu-item value="MenuItemOne" label="Setting"></lightning-menu-item>
+          <lightning-menu-item value="MenuItemTwo" label="Logout"></lightning-menu-item>
+        </lightning-button-menu>
+      </div>
+    </div>
+  </template>
+    
+
+
+    <!-- <div class="c-container">
+        <lightning-layout horizontal-align="space" size="12">
+            <lightning-layout-item size="1">
+                <div class="custom-box">
+                    <img src={BMlogo} alt="Company Logo" class="Image"/>
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="1">
+                <div>
+                    <lightning-tabset>
+                        <lightning-tab class="custom-box" label="Dashboard" value="dashboard"></lightning-tab>
+                    </lightning-tabset>
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="1">
+                <div>
+                    <lightning-tabset>
+                        <lightning-tab class="custom-box" label="Project" value="project"></lightning-tab>
+                    </lightning-tabset>
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="1">
+                <div>
+                    <lightning-tabset>
+                        <lightning-tab class="custom-box" label="Search" value="search"></lightning-tab>
+                    </lightning-tabset>
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item size="8">
+                <div>
+                    
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div> -->

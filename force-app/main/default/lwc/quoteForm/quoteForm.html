@@ -1,0 +1,27 @@
+<template>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">Create New Quote</h2>
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                    title="Close"
+                    onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"></lightning-icon>
+                </button>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <!-- System Information Section -->
+                <lightning-combobox label="Module Type" value={moduleType} options={moduleOptions} onchange={handleInputChange}></lightning-combobox>
+                <lightning-combobox label="Monitoring" value={monitoring} options={monitoringOptions} onchange={handleInputChange}></lightning-combobox>
+                <lightning-input label="Storage Qty" type="number" value={storageQty} onchange={handleInputChange}></lightning-input>
+                <lightning-input label="EV Charger" type="text" value={evCharger} onchange={handleInputChange}></lightning-input>
+                <lightning-input label="EV Outlet" type="number" value={evOutlet} onchange={handleInputChange}></lightning-input>
+                <lightning-input type="checkbox" label="Critter Guard" checked={critterGuard} onchange={handleInputChange}></lightning-input>
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                <lightning-button label="Save" variant="brand" onclick={saveQuote}></lightning-button>
+            </footer>
+        </div>
+    </section>
+</template>

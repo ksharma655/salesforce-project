@@ -1,0 +1,24 @@
+<template>
+   <div>
+    <div>
+        <lightning-button label="Upload CSV File" onselect={handleUpload}></lightning-button>
+                <input type="file" accept=".csv" onchange={handleFile}></input>
+    </div>
+    <div>
+        <lightning-combobox 
+            label="Select First Value"
+            options={headerOptions1}
+            value={selectedHeader1}
+            onchange={handleHeaderSelection1}
+        ></lightning-combobox>
+    </div>
+    <div>
+        <lightning-combobox
+            label="Select Second Value"
+            options={headerOptions2}
+            value={selectedHeader2}
+            onchange={handleHeaderSelection2}
+        ></lightning-combobox>
+    </div>
+   </div> 
+</template>

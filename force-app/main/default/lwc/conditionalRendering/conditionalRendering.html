@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title = "Conditional Rendering">
+        <div class = "slds-var-m-around_medium">
+            <lightning-input type = "checkbox" label = "show Details" onchange = "{handleChange}"></lightning-input>
+            <template if:true = {areDetailsVisible}>
+                <div class = "slds-var-m-around_medium">
+                    This is true Block!
+                </div>
+            </template>
+            <template if:false = {areDetailsVisible}>
+                <div class = "slds-var-m-around_medium">
+                    This is false Block!
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

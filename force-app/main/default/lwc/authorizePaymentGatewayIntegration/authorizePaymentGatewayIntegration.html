@@ -1,0 +1,54 @@
+<template>
+    <!-- loader -->
+    <div if:true={showSpinner}>
+        <lightning-spinner
+            alternative-text="Loading..." variant="brand" class="slds-is-fixed">
+        </lightning-spinner>
+    </div>
+    <!-----/loader-------->
+    <!--- Header -->
+    
+    <!--- /Header -->
+    <!--- payment gatway inputs form -->
+    <lightning-card>
+        <div class="slds-var-p-around_small">
+            <lightning-layout multiple-rows>
+ 
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="9" large-device-size="9">
+                    <lightning-input name="cardNumber" class="fieldvalidate" type="tel"
+                                     label="Card Number" required onchange={handleChange} maxlength="16" minlength="12">
+                    </lightning-input>
+                </lightning-layout-item>
+
+                
+ 
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="3" large-device-size="3">
+                    <lightning-combobox name="month" options={monthOptions} placeholder="Select month"
+                                        label="Expiry Month" value={cardmMonth} required onchange={handleChange}>
+                    </lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="3" large-device-size="3">
+                    <lightning-combobox name="year" options={yearOptions} placeholder="Choose  year"
+                                        label="Expiry Year" value={cardYear} required onchange={handleChange}>
+                    </lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="12" medium-device-size="6" large-device-size="6">
+                    <lightning-input name="cvv" class="fieldvalidate" type="password" maxlength="4"
+                                     label="CVV" required onchange={handleChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+ 
+                <!-- address inputs -->
+
+                <!--/address inputs-->
+ 
+                <lightning-layout-item size="12" class="slds-var-p-top_small">
+                    <lightning-button class="slds-align_absolute-center" variant="brand" label="Pay Amount"
+                        onclick={handlePayment}>
+                    </lightning-button>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+    <!--- /payment gatway inputs form -->
+</template>

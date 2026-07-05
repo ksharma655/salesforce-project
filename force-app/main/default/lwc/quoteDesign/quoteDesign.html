@@ -1,0 +1,44 @@
+<template>
+    <lightning-card>
+        <lightning-tabset class="slds-tabs_default" onclick={handleTabActive}>
+            <!-- Tab A -->
+            <lightning-tab label="Design" value="design">
+                <template if:true={isDesignTab}>
+                    <c-quote-design-details-tab></c-quote-design-details-tab>
+                </template>
+            </lightning-tab>
+    
+            <!-- Tab B -->
+            <lightning-tab label="Savings" value="savings">
+                <template if:true={isSavingsTab}>
+                    <c-savings-tab></c-savings-tab>
+                </template>
+            </lightning-tab>
+    
+            <!-- Tab C -->
+            <lightning-tab label="Proposal" value="proposal">
+                <template if:true={isProposalTab}>
+                    <!--<c-proposal-tab></c-proposal-tab>-->
+                </template>
+            </lightning-tab>
+        </lightning-tabset>
+        
+
+        <!--lightning-tabset class="slds-tabs_default" active-tab-value={activeTab}>
+            <lightning-tab label="Design" value="design" onclick={showDesignTab}></lightning-tab>
+            <lightning-tab label="Savings" value="savings" onclick={showSavingsTab}></lightning-tab>
+            <lightning-tab label="Proposal" value="proposal" onclick={showProposalTab}></lightning-tab>
+        </lightning-tabset-->
+    </lightning-card>
+
+    <!-- Conditional Rendering for Each Tab -->
+    <!-- <template if:true={isDesignTab}>
+       <c-quote-design-details-tab></c-quote-design-details-tab>
+    </template>
+    <template if:true={isSavingsTab}>
+        <c-savings-tab></c-savings-tab>
+    </template>
+    <template if:true={isProposalTab}> -->
+        <!--<c-proposal-tab></c-proposal-tab>-->
+    <!-- </template> -->
+</template>

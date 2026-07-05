@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Create Account and Contact">
+        <div class="slds-p-around_medium">
+            <!-- Input for Account Name -->
+            <lightning-input
+                label="Account Name"
+                type="text"
+                value={accountName}
+                onchange={handleInputChange}
+                required>
+            </lightning-input>
+
+            <!-- Input for Phone -->
+            <lightning-input
+                label="Phone"
+                type="text"
+                value={phone}
+                onchange={handleInputChange}>
+            </lightning-input>
+        </div>
+
+        <!-- Footer Buttons -->
+        <footer class="slds-modal__footer">
+            <lightning-button
+                variant="neutral"
+                label="Cancel"
+                onclick={handleCancel}>
+            </lightning-button>
+            <lightning-button
+                variant="brand"
+                label="Save"
+                onclick={handleSave}>
+            </lightning-button>
+        </footer>
+    </lightning-card>
+</template>

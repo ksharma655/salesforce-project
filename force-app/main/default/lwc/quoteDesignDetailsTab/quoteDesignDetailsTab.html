@@ -1,0 +1,187 @@
+<template>
+    <lightning-card>
+    <div class="slds-p-around_medium">
+        <!-- System Information Section -->
+        <lightning-card title="System Information">
+            <div class="slds-form slds-form_horizontal">
+                <div class="slds-grid slds-wrap">
+                    <!-- Left Column -->
+                    <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="moduleType">Module Type</label>
+                            <div class="slds-form-element__control">
+                                <lightning-input id="moduleType" value={moduleType} type="text"></lightning-input>
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="shadingDate">Shading Measurement Date</label>
+                            <div class="slds-form-element__control">
+                                <lightning-input id="shadingDate" type="date"></lightning-input>
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="storage">Storage</label>
+                            <div class="slds-form-element__control">
+                                <lightning-combobox
+                                    id="storage"
+                                    options={storageOptions}
+                                    placeholder="Select Storage"
+                                    value={storage}>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="evCharger">EV Charger</label>
+                            <div class="slds-form-element__control">
+                                <lightning-combobox
+                                    id="evCharger"
+                                    options={evChargerOptions}
+                                    placeholder="Select EV Charger"
+                                    value={evCharger}>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="monitoring">Monitoring</label>
+                            <div class="slds-form-element__control">
+                                <lightning-combobox
+                                    id="monitoring"
+                                    options={monitoringOptions}
+                                    placeholder="Select Monitoring"
+                                    value={monitoring}>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="mounting">Mounting</label>
+                            <div class="slds-form-element__control">
+                                <lightning-combobox
+                                    id="mounting"
+                                    options={mountingOptions}
+                                    placeholder="Select Mounting"
+                                    value={mounting}>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="storageQty">Storage Qty</label>
+                            <div class="slds-form-element__control">
+                                <lightning-input id="storageQty" type="number"></lightning-input>
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="evOutlet">EV Outlet</label>
+                            <div class="slds-form-element__control">
+                                <lightning-combobox
+                                    id="evOutlet"
+                                    options={evOutletOptions}
+                                    placeholder="Select EV Outlet"
+                                    value={evOutlet}>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </lightning-card>
+
+        <!-- Roofs Section -->
+        
+            <h2 class="slds-card__header-title">
+                <span>Roofs</span>  
+            </h2>
+            <div class = "slds-clearfix">
+                <lightning-button label="New Roof" class="slds-float_right" onclick={handleNewRoofClick}></lightning-button>
+            </div> 
+            <lightning-datatable
+                key-field="id"
+                data={roofs}
+                columns={roofColumns}
+                hide-checkbox-column
+                class="slds-table_bordered">
+            </lightning-datatable>
+            <!-- Modal for New Roof -->
+            <template if:true={showModal}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <h2 class="slds-text-heading_medium">New Roof</h2>
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                                <lightning-icon icon-name="utility:close" alternative-text="close" variant="bare" size="small"></lightning-icon>
+                            </button>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <div class="slds-form">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                                        <lightning-input
+                                            label="Pitch"
+                                            type="text"
+                                            value={newRoof.pitch}
+                                            onchange={handleInputChange}
+                                            name="pitch">
+                                        </lightning-input>
+                                        <lightning-input
+                                            label="Azimuth (degrees)"
+                                            type="number"
+                                            value={newRoof.azimuth}
+                                            onchange={handleInputChange}
+                                            name="azimuth">
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                                        <lightning-input
+                                            label="Module Count"
+                                            type="number"
+                                            value={newRoof.moduleCount}
+                                            onchange={handleInputChange}
+                                            name="moduleCount">
+                                        </lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-m-top_medium">
+                                    <label class="slds-form-element__label">Roof Solar Access Percentages</label>
+                                    <div class="slds-grid slds-wrap">
+                                        <template for:each={solarAccessData} for:item="item">
+                                            <div key={item.month} class="slds-col slds-size_1-of-6 slds-p-around_x-small">
+                                                <lightning-input
+                                                    label={item.month}
+                                                    type="number"
+                                                    value={item.value}
+                                                    data-month={item.month}
+                                                    onchange={handleSolarAccessChange}>
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button label="Save Changes" variant="brand" onclick={saveNewRoof}></lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+        <!-- Footer Section -->
+        <div class="slds-grid slds-wrap slds-p-around_medium">
+            <div class="slds-col slds-size_1-of-3">
+                <div>System Size: <strong>4.98 kW</strong></div>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <div>Production (Est.): <strong>5,867 kWh/y</strong></div>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <div>Electricity Needs: <strong>8,861 kWh/y</strong></div>
+            </div>
+        </div>
+    </div>
+</lightning-card>
+</template>

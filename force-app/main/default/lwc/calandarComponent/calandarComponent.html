@@ -1,0 +1,42 @@
+<template>
+    <div class="container">
+      <lightning-layout horizontal-align="space-between">
+        <lightning-button-icon
+          icon-name="utility:left"
+          onclick={handlePreviousMonth}
+        ></lightning-button-icon>
+        <lightning-combobox
+          label="Select a month"
+          value={selectedMonth}
+          options={months}
+          onchange={handleMonthChange}
+        ></lightning-combobox>
+        <lightning-button-icon
+          icon-name="utility:right"
+          onclick={handleNextMonth}
+        ></lightning-button-icon>
+      </lightning-layout>
+      <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+        <thead>
+          <tr>
+            <th scope="col">Sunday</th>
+            <th scope="col">Monday</th>
+            <th scope="col">Tuesday</th>
+            <th scope="col">Wednesday</th>
+            <th scope="col">Thursday</th>
+            <th scope="col">Friday</th>
+            <th scope="col">Saturday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template for:each={calendarRows} for:item="week">
+            <tr key={week.key}>
+              <template for:each={week.days} for:item="day">
+                <td key={day.key}>{day.dayNumber}</td>
+              </template>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+  </template>
